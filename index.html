@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Padaria Iguaçu Gourmet — Nova Iguaçu/RJ</title>
+<meta name="description" content="Padaria Iguaçu Gourmet, na Rua Getúlio Vargas, 161, Nova Iguaçu/RJ. Pães, confeitaria, café da manhã e salgados. Seg a sáb, 6h40 às 21h; domingo, 7h às 15h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#FAF2E4; --creme-2:#F3E5CC; --marrom:#2A1A10; --marrom-2:#3D2716;
+  --caramelo:#C47B2B; --ambar:#E09A3E; --terracota:#B4552D; --texto:#33241A;
+  --vidro:rgba(250,242,228,.72); --borda:rgba(42,26,16,.14);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);background:var(--creme);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ambar);color:var(--marrom)}
+:focus-visible{outline:3px solid var(--caramelo);outline-offset:3px;border-radius:6px}
+
+/* ---------- grão + aurora (superfície) ---------- */
+.grao{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progresso{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--terracota),var(--ambar));border-radius:0 3px 3px 0}
+
+/* ---------- preloader cortina ---------- */
+#preloader{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#preloader .cortina{position:absolute;inset:0;background:var(--marrom);transform-origin:top;transition:transform .85s var(--ease)}
+#preloader .cortina.c2{background:var(--terracota);transition-delay:.08s}
+#preloader .marca{position:relative;z-index:2;text-align:center;color:var(--creme);transition:opacity .35s ease,transform .35s ease}
+#preloader .marca small{display:block;letter-spacing:.42em;text-indent:.42em;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--ambar)}
+#preloader .marca strong{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,7vw,3.6rem);line-height:1.05}
+#preloader.saiu .marca{opacity:0;transform:translateY(-14px)}
+#preloader.saiu .cortina{transform:scaleY(0)}
+
+/* ---------- navegação vidro ---------- */
+header{position:fixed;top:14px;left:0;right:0;z-index:110;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+nav{pointer-events:auto;display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:10px 12px 10px 22px;border-radius:999px;
+  background:var(--vidro);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 14px 40px rgba(42,26,16,.22)}
+nav .logo{font-family:var(--serif);font-weight:900;font-size:1.06rem;color:var(--marrom);white-space:nowrap}
+nav .logo em{font-style:italic;color:var(--terracota)}
+nav .links{display:flex;gap:clamp(12px,2.4vw,28px);font-weight:700;font-size:.92rem}
+nav .links a{position:relative;padding:4px 0}
+nav .links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--caramelo);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:640px){nav .links{display:none}}
+
+/* ---------- botões: magnético + ripple ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:800;font-size:1rem;
+  overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s ease;will-change:transform;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primario{background:linear-gradient(135deg,var(--terracota),var(--caramelo) 55%,var(--ambar));color:#FFF7EA;box-shadow:0 14px 34px rgba(180,85,45,.4)}
+.btn-primario:hover{box-shadow:0 20px 44px rgba(180,85,45,.5)}
+.btn-vidro{background:rgba(250,242,228,.16);color:#FFF7EA;border:1px solid rgba(255,247,234,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-vidro:hover{background:rgba(250,242,228,.28)}
+.btn .onda{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none;animation:onda .65s ease-out forwards;z-index:-1}
+@keyframes onda{to{transform:scale(2.6);opacity:0}}
+nav .btn{padding:10px 20px;font-size:.92rem}
+
+/* ---------- hero arrastável ---------- */
+.hero{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--marrom)}
+.palco{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.palco:active{cursor:grabbing}
+.slide{position:absolute;inset:-6% 0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.ativo{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.slide.ativo img{animation:kenburns 7s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1.04)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(42,26,16,.42) 0%,rgba(42,26,16,0) 34%,rgba(42,26,16,0) 46%,rgba(42,26,16,.78) 88%,rgba(42,26,16,.92) 100%)}
+#poeira{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-conteudo{position:relative;z-index:5;width:min(1240px,100%);margin:0 auto;padding:130px clamp(20px,5vw,56px) clamp(34px,6vh,58px);color:#FFF7EA;pointer-events:none}
+.hero-conteudo a,.hero-conteudo button{pointer-events:auto}
+.hero .eyebrow,.hero .apoio,.hero h1{text-shadow:0 2px 22px rgba(42,26,16,.55)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--ambar)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--ambar)}
+.hero h1{font-family:var(--serif);font-weight:900;line-height:.98;font-size:clamp(3rem,9.5vw,7.4rem);letter-spacing:-.01em;margin:14px 0 10px;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--ambar)}
+.hero .apoio{font-size:clamp(1.02rem,2vw,1.22rem);max-width:34em;color:rgba(255,247,234,.92)}
+.hero .apoio .digita{font-weight:800;color:#fff;border-bottom:2px solid var(--ambar)}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--ambar);vertical-align:-.12em;margin-left:2px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hero-rodape{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:clamp(30px,5vh,52px);flex-wrap:wrap}
+.capitulo-atual{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:999px;background:rgba(42,26,16,.42);
+  border:1px solid rgba(255,247,234,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:800}
+.capitulo-atual .num{font-family:var(--serif);font-style:italic;color:var(--ambar)}
+.pontos{display:flex;gap:9px}
+.pontos button{width:34px;height:6px;border:0;border-radius:99px;background:rgba(255,247,234,.35);cursor:pointer;transition:background .3s ease,transform .3s ease;padding:0}
+.pontos button.ativo{background:var(--ambar);transform:scaleY(1.5)}
+.arraste-dica{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,247,234,.75)}
+
+/* split reveal */
+.linha-mascara{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.linha-mascara>span{display:block;transform:translateY(112%);transition:transform 1s var(--ease)}
+.pronto .linha-mascara>span{transform:translateY(0)}
+.linha-mascara:nth-child(2)>span{transition-delay:.12s}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;background:var(--marrom);color:var(--creme);padding:20px 0;transform:rotate(-1.1deg) scale(1.02);margin:-26px 0 0;position:relative;z-index:6;box-shadow:0 18px 44px rgba(42,26,16,.3)}
+.marquee-trilho{display:flex;width:max-content;will-change:transform}
+.marquee-trilho span{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,3vw,2rem);white-space:nowrap;padding-right:.6em}
+.marquee-trilho i{font-style:italic;color:var(--ambar)}
+
+/* ---------- seções ---------- */
+section{position:relative}
+.miolo{width:min(1240px,100%);margin:0 auto;padding:clamp(72px,11vh,128px) clamp(20px,5vw,56px)}
+.sec-cabeca{max-width:760px}
+.sec-cabeca.centro{margin:0 auto;text-align:center}
+.sec-cabeca.centro .eyebrow{justify-content:center}
+.sec-cabeca.centro .eyebrow::after{content:"";width:34px;height:2px;background:var(--ambar)}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.3rem,5.6vw,4.2rem);line-height:1.04;color:var(--marrom);margin:14px 0 12px;text-wrap:balance}
+h2 em{font-style:italic;font-weight:600;color:var(--terracota)}
+.sec-cabeca p{font-size:1.08rem;color:#5B4632;max-width:36em}
+.sec-cabeca.centro p{margin:0 auto}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s var(--ease)}
+.reveal.visivel{opacity:1;transform:none}
+
+/* ---------- vitrine horizontal (sticky + scrub) ---------- */
+.vitrine{height:340vh;background:linear-gradient(180deg,var(--creme) 0%,var(--creme-2) 100%)}
+.vitrine-palco{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.vitrine .sec-cabeca{padding:0 clamp(20px,5vw,56px);width:min(1240px,100%);margin:0 auto}
+.trilho{display:flex;gap:clamp(18px,3vw,36px);padding:34px clamp(20px,5vw,56px) 10px;width:max-content;will-change:transform}
+.cartao{position:relative;width:min(74vw,520px);flex:none;border-radius:30px;overflow:hidden;background:var(--marrom);
+  box-shadow:0 30px 70px rgba(42,26,16,.28);transform-style:preserve-3d;transition:box-shadow .4s ease}
+.cartao:hover{box-shadow:0 42px 90px rgba(42,26,16,.38)}
+.cartao .foto{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(110deg,#E8D9BC 30%,#F6EBD2 50%,#E8D9BC 70%);background-size:200% 100%;animation:brilho 1.6s linear infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.cartao .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.cartao:hover .foto img{transform:scale(1.09)}
+.cartao .texto{position:absolute;left:0;right:0;bottom:0;padding:64px 28px 26px;color:#FFF7EA;
+  background:linear-gradient(180deg,transparent,rgba(42,26,16,.88) 62%)}
+.cartao .texto small{font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--ambar)}
+.cartao h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.05;margin:6px 0 6px}
+.cartao .texto p{color:rgba(255,247,234,.88);font-size:.98rem;max-width:26em}
+.vitrine-progresso{width:min(1240px,100%);margin:26px auto 0;padding:0 clamp(20px,5vw,56px)}
+.vitrine-progresso .barra{height:5px;border-radius:99px;background:rgba(42,26,16,.14);overflow:hidden}
+.vitrine-progresso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terracota),var(--ambar));border-radius:99px}
+
+/* ---------- detalhe: masking + flip ---------- */
+.detalhe{background:var(--marrom);color:var(--creme);overflow:hidden;scroll-snap-align:start}
+.detalhe .aurora{position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.detalhe .aurora.a1{background:radial-gradient(circle,#B4552D,transparent 65%);top:-24vw;right:-16vw;animation:flutua 14s ease-in-out infinite alternate}
+.detalhe .aurora.a2{background:radial-gradient(circle,#E09A3E,transparent 65%);bottom:-28vw;left:-18vw;animation:flutua 18s ease-in-out infinite alternate-reverse}
+@keyframes flutua{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,4vw) scale(1.15)}}
+.detalhe h2{color:var(--creme)}
+.detalhe .sec-cabeca p{color:rgba(250,242,228,.8)}
+.palavra-mascara{font-family:var(--serif);font-weight:900;font-size:clamp(4.2rem,15.5vw,14rem);line-height:.95;text-align:center;
+  letter-spacing:.01em;margin:clamp(30px,6vh,60px) 0;color:transparent;
+  background-image:url("assets/confeitaria.webp");background-size:cover;background-position:50% 30%;
+  -webkit-background-clip:text;background-clip:text}
+.detalhe-grade{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:2}
+@media(max-width:860px){.detalhe-grade{grid-template-columns:1fr}}
+.flip{perspective:1400px;aspect-ratio:4/3;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.virado .flip-inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;border-radius:30px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45)}
+.flip .frente img{width:100%;height:100%;object-fit:cover}
+.flip .frente figcaption{position:absolute;left:22px;bottom:20px;padding:9px 16px;border-radius:999px;font-weight:800;font-size:.9rem;
+  background:rgba(42,26,16,.5);color:#FFF7EA;border:1px solid rgba(255,247,234,.4);backdrop-filter:blur(8px)}
+.flip .verso{transform:rotateY(180deg);background:linear-gradient(150deg,var(--creme),var(--creme-2));color:var(--marrom);
+  display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4vw,48px)}
+.flip .verso h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.05;margin-bottom:12px}
+.flip .verso h3 em{font-style:italic;color:var(--terracota)}
+.flip .verso p{color:#5B4632;max-width:30em}
+.flip .verso .horario-resumo{margin-top:20px;font-weight:800;color:var(--marrom)}
+.detalhe-texto p{color:rgba(250,242,228,.85);font-size:1.08rem;max-width:32em;margin-bottom:16px}
+.detalhe-texto strong{color:#fff}
+
+/* ---------- visita ---------- */
+.visita{scroll-snap-align:start}
+.visita-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:920px){.visita-grade{grid-template-columns:1fr}}
+.visita-foto{position:relative;border-radius:34px;overflow:hidden;box-shadow:0 36px 84px rgba(42,26,16,.3);aspect-ratio:4/3.4}
+.visita-foto img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.visita-foto .selo{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;
+  background:var(--vidro);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);
+  font-weight:800;color:var(--marrom);box-shadow:0 12px 30px rgba(42,26,16,.25)}
+.selo .ponto{width:10px;height:10px;border-radius:50%;background:#8A7A66}
+.selo.aberto .ponto{background:#3E9B4F;box-shadow:0 0 0 0 rgba(62,155,79,.5);animation:pulso 1.8s ease-out infinite}
+@keyframes pulso{to{box-shadow:0 0 0 10px rgba(62,155,79,0)}}
+.endereco{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:600;color:var(--marrom);line-height:1.3;margin-bottom:24px}
+.horarios{display:grid;gap:12px;margin-bottom:30px}
+.horarios li{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 22px;border-radius:18px;
+  background:var(--creme);box-shadow:inset 5px 5px 12px rgba(160,120,70,.28),inset -5px -5px 12px rgba(255,255,255,.9);font-weight:700}
+.horarios li span:last-child{font-family:var(--serif);font-weight:900;color:var(--terracota);white-space:nowrap}
+.visita-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.btn-escuro{background:var(--marrom);color:var(--creme);box-shadow:0 14px 34px rgba(42,26,16,.35)}
+.btn-claro{background:transparent;color:var(--marrom);border:2px solid var(--marrom)}
+.btn-claro:hover{background:var(--marrom);color:var(--creme)}
+
+/* ---------- CTA final + rodapé ---------- */
+.final{background:var(--marrom);color:var(--creme);text-align:center;overflow:hidden;scroll-snap-align:start}
+.final .aurora{position:absolute;width:56vw;height:56vw;border-radius:50%;filter:blur(100px);opacity:.45;pointer-events:none;
+  background:radial-gradient(circle,#C47B2B,transparent 65%);left:50%;top:-30vw;transform:translateX(-50%);animation:flutua 16s ease-in-out infinite alternate}
+.final h2{color:var(--creme);font-size:clamp(2.6rem,7vw,5.4rem)}
+.final p{color:rgba(250,242,228,.82);max-width:34em;margin:0 auto 34px;font-size:1.1rem}
+.final .miolo{position:relative;z-index:2;padding-bottom:clamp(56px,8vh,84px)}
+footer{background:var(--marrom);color:rgba(250,242,228,.75);border-top:1px solid rgba(250,242,228,.14)}
+.rodape-miolo{width:min(1240px,100%);margin:0 auto;padding:44px clamp(20px,5vw,56px) 34px}
+.rodape-linha{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;font-size:.95rem}
+.rodape-linha strong{color:var(--creme);font-family:var(--serif);font-size:1.1rem}
+.rodape-linha a{font-weight:800;color:var(--ambar)}
+.marca-gigante{font-family:var(--serif);font-weight:900;text-align:center;line-height:.95;white-space:nowrap;
+  font-size:clamp(2.4rem,8.6vw,8rem);color:transparent;-webkit-text-stroke:1.5px rgba(224,154,62,.4);margin-top:36px;user-select:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;scroll-snap-type:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .linha-mascara>span{transform:none}
+  #preloader{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+  <div class="cortina c2"></div><div class="cortina"></div>
+  <div class="marca"><small>Padaria</small><strong>Iguaçu Gourmet</strong></div>
+</div>
+<div class="progresso" id="progresso"></div>
+<div class="grao" aria-hidden="true"></div>
+
+<header>
+  <nav aria-label="Navegação principal">
+    <a class="logo" href="#inicio">Iguaçu <em>Gourmet</em></a>
+    <div class="links">
+      <a href="#vitrine">Vitrine</a>
+      <a href="#detalhe">Detalhe</a>
+      <a href="#visita">Horários e visita</a>
+    </div>
+    <a class="btn btn-primario magnetico" href="tel:+5521981200798">Ligar para a padaria</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO: arrastar troca o capítulo -->
+  <section class="hero" id="inicio">
+    <div class="palco" id="palco" role="region" aria-label="Vitrine da padaria. Arraste para trocar o capítulo." tabindex="0">
+      <div class="slide ativo"><img src="assets/paes.webp" alt="Pães artesanais dourados saindo do forno, com vapor subindo" fetchpriority="high"></div>
+      <div class="slide"><img src="assets/confeitaria.webp" alt="Vitrine de confeitaria com bolo de chocolate, tortas de morango e brigadeiros"></div>
+      <div class="slide"><img src="assets/cafe.webp" alt="Café da manhã com xícara de café, croissant e pão na chapa"></div>
+      <div class="slide"><img src="assets/salgados.webp" alt="Bandeja de salgados dourados: coxinhas, pão de queijo e esfihas"></div>
+    </div>
+    <canvas id="poeira" aria-hidden="true"></canvas>
+    <div class="hero-conteudo">
+      <span class="eyebrow" data-scramble>Padaria · Nova Iguaçu/RJ</span>
+      <h1>
+        <span class="linha-mascara"><span>Padaria Iguaçu</span></span>
+        <span class="linha-mascara"><span><em>Gourmet</em></span></span>
+      </h1>
+      <p class="apoio">Na Rua Getúlio Vargas, 161 — vitrine cheia de <span class="digita" id="digita">pães quentinhos</span><span class="cursor" aria-hidden="true"></span> para começar bem o dia.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primario magnetico" href="tel:+5521981200798">Ligar para a padaria</a>
+        <a class="btn btn-vidro magnetico" href="#vitrine">Ver a vitrine</a>
+      </div>
+      <div class="hero-rodape">
+        <span class="capitulo-atual"><span class="num" id="cap-num">01</span><span id="cap-nome">Pães</span></span>
+        <div class="pontos" id="pontos" role="tablist" aria-label="Capítulos da vitrine"></div>
+        <span class="arraste-dica">Arraste para trocar</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-trilho" id="marquee"></div></div>
+
+  <!-- VITRINE: horizontal com scrub -->
+  <section class="vitrine" id="vitrine">
+    <div class="vitrine-palco">
+      <div class="sec-cabeca reveal">
+        <span class="eyebrow" data-scramble>A vitrine</span>
+        <h2>Quatro motivos para <em>passar aqui</em></h2>
+        <p>Role a página e percorra a vitrine: do pão do café da manhã ao doce do fim de tarde.</p>
+      </div>
+      <div class="trilho" id="trilho">
+        <article class="cartao tilt">
+          <div class="foto"><img src="assets/paes.webp" alt="Pães artesanais dourados em bancada de madeira" loading="lazy"></div>
+          <div class="texto"><small>Capítulo 01</small><h3>Pães</h3><p>Casca crocante, miolo macio e aquele cheiro de fornada que chama da calçada.</p></div>
+        </article>
+        <article class="cartao tilt">
+          <div class="foto"><img src="assets/confeitaria.webp" alt="Bolos, tortas de frutas e brigadeiros na vitrine" loading="lazy"></div>
+          <div class="texto"><small>Capítulo 02</small><h3>Confeitaria</h3><p>Bolos, tortas e docinhos para adoçar a visita — ou levar para casa.</p></div>
+        </article>
+        <article class="cartao tilt">
+          <div class="foto"><img src="assets/cafe.webp" alt="Xícara de café com croissant e frutas no café da manhã" loading="lazy"></div>
+          <div class="texto"><small>Capítulo 03</small><h3>Café da manhã</h3><p>Café passado na hora e mesa posta para começar o dia sem pressa.</p></div>
+        </article>
+        <article class="cartao tilt">
+          <div class="foto"><img src="assets/salgados.webp" alt="Coxinhas, pão de queijo e esfihas douradas em bandeja" loading="lazy"></div>
+          <div class="texto"><small>Capítulo 04</small><h3>Salgados</h3><p>Dourados e generosos, do lanche rápido à pausa da tarde.</p></div>
+        </article>
+      </div>
+      <div class="vitrine-progresso" aria-hidden="true"><div class="barra"><i id="vitrine-barra"></i></div></div>
+    </div>
+  </section>
+
+  <!-- DETALHE: masking + flip -->
+  <section class="detalhe" id="detalhe">
+    <div class="aurora a1"></div><div class="aurora a2"></div>
+    <div class="miolo">
+      <div class="sec-cabeca centro reveal">
+        <span class="eyebrow" data-scramble>De perto</span>
+        <h2>Doce no <em>ponto certo</em></h2>
+        <p>É no detalhe que a vitrine conquista: brilho, textura e vontade de provar.</p>
+      </div>
+      <div class="palavra-mascara" id="palavra" aria-hidden="true">GOURMET</div>
+      <div class="detalhe-grade">
+        <div class="flip reveal" id="flip" role="button" tabindex="0" aria-label="Cartão da casa. Toque para virar e ver os horários.">
+          <div class="flip-inner">
+            <figure class="face frente">
+              <img src="assets/detalhe.webp" alt="Brigadeiros e docinhos de confeitaria em detalhe" loading="lazy">
+              <figcaption>Toque para virar</figcaption>
+            </figure>
+            <div class="face verso">
+              <h3>Feito para o <em>seu dia</em></h3>
+              <p>Do primeiro café ao lanche da tarde, a Iguaçu Gourmet fica no seu caminho, na Rua Getúlio Vargas, 161.</p>
+              <p class="horario-resumo">Seg a sáb · 6h40 às 21h<br>Domingo · 7h às 15h</p>
+            </div>
+          </div>
+        </div>
+        <div class="detalhe-texto reveal">
+          <p><strong>Padaria de bairro, capricho de gourmet.</strong> A proposta está no nome: o pão de todo dia e a confeitaria de vitrine bonita, no mesmo balcão.</p>
+          <p>Passe para o café da manhã, escolha o doce da sobremesa ou ligue antes para saber o que saiu do forno.</p>
+          <a class="btn btn-primario magnetico" href="tel:+5521981200798">Ligar para a padaria</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="visita" id="visita">
+    <div class="miolo visita-grade">
+      <div class="visita-foto reveal">
+        <img src="assets/interior.webp" alt="Interior acolhedor de padaria com vitrine de vidro, mesas e luminárias" loading="lazy" id="foto-interior">
+        <span class="selo" id="selo"><span class="ponto"></span><span id="selo-texto">Confira os horários</span></span>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow" data-scramble>Horários e visita</span>
+        <h2>Passe na <em>Iguaçu Gourmet</em></h2>
+        <p class="endereco">Rua Getúlio Vargas, 161<br>Nova Iguaçu/RJ</p>
+        <ul class="horarios">
+          <li><span>Segunda a sábado</span><span>6h40 às 21h</span></li>
+          <li><span>Domingo</span><span>7h às 15h</span></li>
+        </ul>
+        <div class="visita-ctas">
+          <a class="btn btn-escuro magnetico" href="tel:+5521981200798">Ligar para a padaria</a>
+          <a class="btn btn-claro magnetico" href="https://www.google.com/maps/search/?api=1&amp;query=Padaria+Igua%C3%A7u+Gourmet+Rua+Get%C3%BAlio+Vargas+161+Nova+Igua%C3%A7u+RJ" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="aurora"></div>
+    <div class="miolo reveal">
+      <span class="eyebrow" data-scramble style="justify-content:center">Bateu a vontade?</span>
+      <h2>O forno já está <em>aceso</em></h2>
+      <p>Ligue para a Padaria Iguaçu Gourmet no (21) 98120-0798 ou passe na Rua Getúlio Vargas, 161, em Nova Iguaçu.</p>
+      <a class="btn btn-primario magnetico" href="tel:+5521981200798">Ligar para a padaria</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rodape-miolo">
+    <div class="rodape-linha">
+      <span><strong>Padaria Iguaçu Gourmet</strong><br>Rua Getúlio Vargas, 161 — Nova Iguaçu/RJ</span>
+      <span>Seg a sáb · 6h40 às 21h<br>Domingo · 7h às 15h</span>
+      <span><a href="tel:+5521981200798">(21) 98120-0798</a><br><a href="#inicio">Voltar ao topo</a></span>
+    </div>
+    <div class="marca-gigante" aria-hidden="true">IGUAÇU GOURMET</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ponteiroFino = window.matchMedia("(pointer: fine)").matches;
+
+/* preloader cortina */
+var pre = document.getElementById("preloader");
+function abrir(){ document.body.classList.add("pronto"); pre.classList.add("saiu");
+  setTimeout(function(){ pre.remove(); }, 1100); }
+if (reduzido){ pre.remove(); document.body.classList.add("pronto"); }
+else if (document.readyState === "complete"){ setTimeout(abrir, 450); }
+else { window.addEventListener("load", function(){ setTimeout(abrir, 450); });
+       setTimeout(abrir, 2600); /* nunca segura o site */ }
+
+/* ---------- hero: capítulos por arrasto ---------- */
+var capitulos = ["Pães","Confeitaria","Café da manhã","Salgados"];
+var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+var palco = document.getElementById("palco");
+var capNum = document.getElementById("cap-num"), capNome = document.getElementById("cap-nome");
+var pontosBox = document.getElementById("pontos"), atual = 0, timer = null;
+capitulos.forEach(function(nome, i){
+  var b = document.createElement("button");
+  b.setAttribute("aria-label", "Mostrar " + nome);
+  if (i === 0) b.className = "ativo";
+  b.addEventListener("click", function(){ ir(i); reiniciar(); });
+  pontosBox.appendChild(b);
+});
+var pontos = Array.prototype.slice.call(pontosBox.children);
+function ir(i){
+  atual = (i + capitulos.length) % capitulos.length;
+  slides.forEach(function(s, j){ s.classList.toggle("ativo", j === atual); });
+  pontos.forEach(function(p, j){ p.classList.toggle("ativo", j === atual); });
+  capNum.textContent = "0" + (atual + 1);
+  capNome.textContent = capitulos[atual];
+}
+function reiniciar(){ clearInterval(timer); if (!reduzido) timer = setInterval(function(){ ir(atual + 1); }, 6000); }
+reiniciar();
+var arrastando = false, x0 = 0, dx = 0;
+palco.addEventListener("pointerdown", function(e){ arrastando = true; x0 = e.clientX; dx = 0; palco.setPointerCapture(e.pointerId); });
+palco.addEventListener("pointermove", function(e){ if (!arrastando) return; dx = e.clientX - x0;
+  slides[atual].style.transform = "translateX(" + (dx * .18) + "px)"; });
+function soltar(){ if (!arrastando) return; arrastando = false;
+  slides[atual].style.transform = "";
+  if (dx < -56) ir(atual + 1); else if (dx > 56) ir(atual - 1);
+  reiniciar(); }
+palco.addEventListener("pointerup", soltar);
+palco.addEventListener("pointercancel", soltar);
+palco.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight"){ ir(atual + 1); reiniciar(); }
+  if (e.key === "ArrowLeft"){ ir(atual - 1); reiniciar(); }
+});
+
+/* ---------- typewriter ---------- */
+var palavras = ["pães quentinhos","confeitaria de vitrine","café da manhã completo","salgados dourados"];
+var alvo = document.getElementById("digita"), pi = 0, ci = palavras[0].length, apagando = false;
+function digitar(){
+  var palavra = palavras[pi];
+  alvo.textContent = palavra.slice(0, ci);
+  var espera = apagando ? 34 : 68;
+  if (!apagando && ci === palavra.length){ espera = 1900; apagando = true; }
+  else if (apagando && ci === 0){ apagando = false; pi = (pi + 1) % palavras.length; espera = 320; }
+  ci += apagando ? -1 : 1;
+  setTimeout(digitar, espera);
+}
+if (!reduzido) setTimeout(digitar, 2200);
+
+/* ---------- marquee com velocidade do scroll ---------- */
+var marquee = document.getElementById("marquee");
+var frase = "Pães <i>quentinhos</i> · Confeitaria · Café da manhã · Salgados · ";
+marquee.innerHTML = "<span>" + frase.repeat(3) + "</span><span>" + frase.repeat(3) + "</span>";
+var mqX = 0, mqVel = .7, ultimoY = window.scrollY;
+function loopMarquee(){
+  mqX -= mqVel; mqVel += (.7 - mqVel) * .04;
+  var metade = marquee.scrollWidth / 2;
+  if (metade > 0 && -mqX >= metade) mqX += metade;
+  marquee.style.transform = "translateX(" + mqX + "px)";
+  requestAnimationFrame(loopMarquee);
+}
+if (!reduzido) requestAnimationFrame(loopMarquee);
+
+/* ---------- reveal + scramble ---------- */
+var letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZÇÃÕ·";
+function scramble(el){
+  var original = el.textContent, quadro = 0, total = 22;
+  var id = setInterval(function(){
+    quadro++;
+    el.textContent = original.split("").map(function(c, i){
+      if (c === " " || i < (quadro / total) * original.length) return c;
+      return letras[Math.floor(Math.random() * letras.length)];
+    }).join("");
+    if (quadro >= total){ el.textContent = original; clearInterval(id); }
+  }, 34);
+}
+var io = new IntersectionObserver(function(entradas){
+  entradas.forEach(function(en){
+    if (!en.isIntersecting) return;
+    en.target.classList.add("visivel");
+    en.target.querySelectorAll("[data-scramble]").forEach(function(el){
+      if (!reduzido && !el.dataset.feito){ el.dataset.feito = "1"; scramble(el); } });
+    if (en.target.hasAttribute("data-scramble") && !reduzido && !en.target.dataset.feito){
+      en.target.dataset.feito = "1"; scramble(en.target); }
+    io.unobserve(en.target);
+  });
+}, { threshold: .18 });
+document.querySelectorAll(".reveal, [data-scramble]").forEach(function(el){ io.observe(el); });
+
+/* ---------- scroll: progresso, parallax, horizontal, masking ---------- */
+var progresso = document.getElementById("progresso");
+var vitrine = document.getElementById("vitrine"), trilho = document.getElementById("trilho");
+var vitrineBarra = document.getElementById("vitrine-barra");
+var palavra = document.getElementById("palavra"), fotoInterior = document.getElementById("foto-interior");
+var hero = document.querySelector(".hero");
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function aoRolar(){
+  var y = window.scrollY, doc = document.documentElement;
+  var max = doc.scrollHeight - window.innerHeight;
+  progresso.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+  mqVel = clamp(.7 + Math.abs(y - ultimoY) * .06, .7, 7); ultimoY = y;
+  if (reduzido) return;
+  /* parallax do hero */
+  if (y < window.innerHeight) palco.style.transform = "translateY(" + (y * .22) + "px)";
+  /* vitrine horizontal (scrub) */
+  var r = vitrine.getBoundingClientRect();
+  var curso = vitrine.offsetHeight - window.innerHeight;
+  var p = clamp(-r.top / curso, 0, 1);
+  var desloc = Math.max(0, trilho.scrollWidth - window.innerWidth);
+  trilho.style.transform = "translateX(" + (-p * desloc) + "px)";
+  vitrineBarra.style.width = (p * 100) + "%";
+  /* masking: fundo da palavra acompanha o scroll */
+  var rp = palavra.getBoundingClientRect();
+  var pp = clamp(1 - (rp.top + rp.height) / (window.innerHeight + rp.height), 0, 1);
+  palavra.style.backgroundPosition = "50% " + (12 + pp * 62) + "%";
+  /* parallax da foto do interior */
+  var rf = fotoInterior.parentElement.getBoundingClientRect();
+  if (rf.bottom > 0 && rf.top < window.innerHeight){
+    var pf = clamp(1 - rf.bottom / (window.innerHeight + rf.height), 0, 1);
+    fotoInterior.style.transform = "translateY(" + (-pf * 9) + "%)";
+  }
+}
+var agendado = false;
+window.addEventListener("scroll", function(){
+  if (!agendado){ agendado = true; requestAnimationFrame(function(){ aoRolar(); agendado = false; }); }
+}, { passive: true });
+window.addEventListener("resize", aoRolar);
+aoRolar();
+
+/* ---------- tilt nos cartões ---------- */
+if (ponteiroFino && !reduzido){
+  document.querySelectorAll(".tilt").forEach(function(cartao){
+    cartao.addEventListener("pointermove", function(e){
+      var r = cartao.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - .5) * -7;
+      var ry = ((e.clientX - r.left) / r.width - .5) * 9;
+      cartao.style.transform = "perspective(1100px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-6px)";
+    });
+    cartao.addEventListener("pointerleave", function(){ cartao.style.transform = ""; });
+  });
+  /* botões magnéticos */
+  document.querySelectorAll(".magnetico").forEach(function(btn){
+    btn.addEventListener("pointermove", function(e){
+      var r = btn.getBoundingClientRect();
+      var dx2 = e.clientX - (r.left + r.width / 2), dy2 = e.clientY - (r.top + r.height / 2);
+      btn.style.transform = "translate(" + dx2 * .22 + "px," + dy2 * .32 + "px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+  });
+}
+/* ripple */
+document.querySelectorAll(".btn").forEach(function(btn){
+  btn.addEventListener("pointerdown", function(e){
+    var r = btn.getBoundingClientRect(), onda = document.createElement("span");
+    var tam = Math.max(r.width, r.height);
+    onda.className = "onda";
+    onda.style.width = onda.style.height = tam + "px";
+    onda.style.left = (e.clientX - r.left - tam / 2) + "px";
+    onda.style.top = (e.clientY - r.top - tam / 2) + "px";
+    btn.appendChild(onda);
+    setTimeout(function(){ onda.remove(); }, 700);
+  });
+});
+
+/* ---------- flip ---------- */
+var flip = document.getElementById("flip");
+function virar(){ flip.classList.toggle("virado"); }
+flip.addEventListener("click", virar);
+flip.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); virar(); } });
+
+/* ---------- selo aberto agora (horários verificados) ---------- */
+function selo(){
+  var agora = new Date(), dia = agora.getDay(), min = agora.getHours() * 60 + agora.getMinutes();
+  var abre = dia === 0 ? 7 * 60 : 6 * 60 + 40;
+  var fecha = dia === 0 ? 15 * 60 : 21 * 60;
+  var aberto = min >= abre && min < fecha;
+  var caixa = document.getElementById("selo");
+  caixa.classList.toggle("aberto", aberto);
+  var abreTexto;
+  if (min < abre) abreTexto = dia === 0 ? "7h" : "6h40";
+  else abreTexto = ((dia + 1) % 7) === 0 ? "7h" : "6h40"; /* já fechou: próximo dia */
+  document.getElementById("selo-texto").textContent = aberto
+    ? "Aberto agora · fecha às " + (dia === 0 ? "15h" : "21h")
+    : "Fechado agora · abre às " + abreTexto;
+}
+selo(); setInterval(selo, 60000);
+
+/* ---------- canvas: poeira de farinha no hero ---------- */
+var canvas = document.getElementById("poeira");
+if (!reduzido && canvas.getContext){
+  var ctx = canvas.getContext("2d"), particulas = [], rodando = true;
+  function dimensionar(){
+    canvas.width = hero.clientWidth; canvas.height = hero.clientHeight;
+  }
+  dimensionar(); window.addEventListener("resize", dimensionar);
+  var total = Math.min(70, Math.floor(window.innerWidth / 18));
+  for (var i = 0; i < total; i++){
+    particulas.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.1,
+      vy: -(.00016 + Math.random() * .0004), vx: (Math.random() - .5) * .00022,
+      fase: Math.random() * Math.PI * 2 });
+  }
+  new IntersectionObserver(function(en){ rodando = en[0].isIntersecting; }).observe(hero);
+  (function desenhar(t){
+    requestAnimationFrame(desenhar);
+    if (!rodando) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particulas.forEach(function(p){
+      p.y += p.vy; p.x += p.vx + Math.sin(t / 1600 + p.fase) * .00012;
+      if (p.y < -.02){ p.y = 1.02; p.x = Math.random(); }
+      if (p.x < -.02) p.x = 1.02; if (p.x > 1.02) p.x = -.02;
+      var brilho = .25 + .45 * (0.5 + 0.5 * Math.sin(t / 900 + p.fase));
+      ctx.beginPath();
+      ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,226,178," + brilho + ")";
+      ctx.fill();
+    });
+  })(0);
+}
+})();
+</script>
+</body>
+</html>
